@@ -116,6 +116,7 @@
       border-radius: 40px;
     }
 
+    /* Buttons on the invitation image */
     .location {
       left: 35.8%;
       top: 86.2%;
@@ -128,6 +129,65 @@
       top: 86.2%;
       width: 14.2%;
       height: 7.6%;
+    }
+
+    /* Details below the main image */
+    .invitation-details {
+      width: min(100%, 1500px);
+      text-align: center;
+      padding: 12px 10px 20px;
+      line-height: 1.5;
+      color: #6f552d;
+    }
+
+    .event-date {
+      font-size: clamp(20px, 2.2vw, 30px);
+      font-weight: bold;
+      margin-bottom: 2px;
+    }
+
+    .event-info {
+      font-size: clamp(14px, 1.5vw, 19px);
+      margin-bottom: 12px;
+    }
+
+    .action-buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .action-buttons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 185px;
+      padding: 12px 22px;
+      border: 1px solid #ad843d;
+      border-radius: 35px;
+      text-decoration: none;
+      color: #ad843d;
+      font-size: 14px;
+      letter-spacing: .04em;
+      transition: .25s ease;
+    }
+
+    .action-buttons a:first-child {
+      background: #ad843d;
+      color: white;
+    }
+
+    .action-buttons a:hover {
+      background: #8e692d;
+      color: white;
+    }
+
+    .closing-message {
+      font-size: clamp(14px, 1.5vw, 18px);
+      color: #8a6a37;
     }
 
     .hint {
@@ -143,6 +203,7 @@
       letter-spacing: .03em;
       box-shadow: 0 2px 12px rgba(90, 65, 30, .08);
       white-space: nowrap;
+      z-index: 10;
     }
 
     @media (max-width: 600px) {
@@ -156,6 +217,16 @@
       .hint {
         bottom: 6px;
         font-size: 10px;
+      }
+
+      .action-buttons {
+        gap: 8px;
+      }
+
+      .action-buttons a {
+        min-width: 145px;
+        padding: 11px 14px;
+        font-size: 12px;
       }
     }
   </style>
@@ -209,15 +280,16 @@
 
   <!-- Stage 3: Full Invitation -->
   <main class="stage" id="stage3" hidden>
+
     <img
       src="assets/03-wedding-invitation.jpeg"
-      alt="Wedding invitation for Hisham and Enas, January 3, 2027, 7 PM to 11 PM, Lavenia Palace"
+      alt="Wedding invitation for Hisham and Enas"
     >
 
     <button
       class="hotspot location"
       type="button"
-      aria-label="Open wedding location in Google Maps"
+      aria-label="Open wedding location"
       onclick="openLocation()"
     ></button>
 
@@ -227,6 +299,43 @@
       aria-label="Share invitation on WhatsApp"
       onclick="shareInvitation()"
     ></button>
+
+    <!-- Event Details Below Image -->
+    <section class="invitation-details">
+
+      <div class="event-date">
+        Sunday, 3 January  2027
+      </div>
+
+      <div class="event-info">
+        7:00 PM – 11:00 PM · Lavenia Palace
+      </div>
+
+      <div class="action-buttons">
+
+        <a
+          href="https://www.google.com/maps/place/%D9%84%D8%A7%D9%88%D9%8A%D9%86%D9%8A%D8%A7+%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%E2%80%AD/@29.9572425,31.1526243,17z/data=!3m1!4b1!4m6!3m5!1s0x14584f007de9abbb:0x1141de70049cd0d8!8m2!3d29.9572425!4d31.1526243!16s%2Fg%2F11y4369kx6?hl=ar&entry=ttu&g_ep=EgoyMDI2MTIxNC4wIKXMDSoASAFQAw%3D%3D"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          ⌖ &nbsp; VIEW LOCATION ↗
+        </a>
+
+        <a
+          href="#"
+          onclick="shareInvitation(); return false;"
+        >
+          ↗ &nbsp; SHARE INVITATION
+        </a>
+
+      </div>
+
+      <div class="closing-message">
+        We can't wait to celebrate with you ♡
+      </div>
+
+    </section>
+
   </main>
 
   <div class="hint" id="hint">
@@ -245,14 +354,12 @@
 
       button.disabled = true;
 
-      // Start wedding music
       song.volume = 0.8;
 
       song.play().catch(error => {
         console.log("Audio playback failed:", error);
       });
 
-      // Start opening animation
       stage.classList.add("is-opening");
 
       document.getElementById("hint").textContent =
@@ -304,35 +411,35 @@
     }
 
 
-    // Open wedding location in Google Maps
+    // Open the new wedding location
     function openLocation() {
+      window.open(
+        "https://www.google.com/maps/place/%D9%84%D8%A7%D9%88%D9%8A%D9%86%D9%8A%D8%A7+%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%E2%80%AD/@29.9572425,31.1526243,17z/data=!3m1!4b1!4m6!3m5!1s0x14584f007de9abbb:0x1141de70049cd0d8!8m2!3d29.9572425!4d31.1526243!16s%2Fg%2F11y4369kx6?hl=ar&entry=ttu&g_ep=EgoyMDI2MTIxNC4wIKXMDSoASAFQAw%3D%3D",
+        "_blank",
+        "noopener"
+      );
+    }
 
-      const address =
-        "X543+V3M, Al Haram, Giza Governorate 3514022, Egypt";
+
+    // Share invitation through WhatsApp
+    function shareInvitation() {
+
+      const websiteLink = window.location.href;
+
+      const message =
+        "You're invited to celebrate the wedding of Hisham & Enas! 💍\n\n" +
+        "Sunday, 3 January  2027\n" +
+        "7:00 PM – 11:00 PM\n" +
+        "Lavenia Palace\n\n" +
+        "Open your wedding invitation here:\n" +
+        websiteLink;
 
       const url =
-        "https://www.google.com/maps/place/%D9%84%D8%A7%D9%88%D9%8A%D9%86%D9%8A%D8%A7+%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%E2%80%AD/@29.9572425,31.1526243,17z/data=!3m1!4b1!4m6!3m5!1s0x14584f007de9abbb:0x1141de70049cd0d8!8m2!3d29.9572425!4d31.1526243!16s%2Fg%2F11y4369kx6?hl=ar&entry=ttu&g_ep=EgoyMDI2MTIxNC4wIKXMDSoASAFQAw%3D%3D"
-        + encodeURIComponent(address);
+        "https://wa.me/?text=" + encodeURIComponent(message);
 
       window.open(url, "_blank", "noopener");
     }
 
-
-function shareInvitation() {
-  const websiteLink = window.location.href;
-
-  const message =
-        "You're invited to celebrate the wedding of Hisham & Enas!\n" +
-        "January 3, 2027 | 7:00 PM – 11:00 PM\n" +
-        "Lavenia Palace 💍\n\n" +
-        "Open your wedding invitation here:\n" +
-    websiteLink;
-
-  const url =
-    "https://wa.me/?text=" + encodeURIComponent(message);
-
-  window.open(url, "_blank", "noopener");
-}
   </script>
 
 </body>
