@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -235,7 +234,7 @@
 <body>
 
   <!-- Wedding Music -->
-  <audio id="weddingSong" preload="auto">
+  <audio id="weddingSong" preload="metadata">
     <source src="assets/oudouni.mp3" type="audio/mpeg">
   </audio>
 
@@ -344,19 +343,44 @@
 
   <script>
 
+    // غيّر الرقم ده لثانية البداية المطلوبة (مثال: 75 = دقيقة و15 ثانية)
+    const SONG_START_TIME = 21;
+
+    const weddingSongEl = document.getElementById("weddingSong");
+
+    function seekSongToStart() {
+      try {
+        if (weddingSongEl.seekable && weddingSongEl.seekable.length > 0) {
+          const maxTime = weddingSongEl.seekable.end(weddingSongEl.seekable.length - 1);
+          weddingSongEl.currentTime = Math.min(SONG_START_TIME, maxTime);
+        } else {
+          weddingSongEl.currentTime = SONG_START_TIME;
+        }
+      } catch (e) {
+        console.log("Could not set start time yet:", e);
+      }
+    }
+
+    weddingSongEl.addEventListener("loadedmetadata", seekSongToStart);
+
     // Open envelope and play music
     function beginOpening() {
       const stage = document.getElementById("stage1");
       const button = document.getElementById("openEnvelope");
-      const song = document.getElementById("weddingSong");
+      const song = weddingSongEl;
 
       if (stage.classList.contains("is-opening")) return;
 
       button.disabled = true;
 
       song.volume = 0.8;
+      seekSongToStart();
 
-      song.play().catch(error => {
+      song.play().then(() => {
+        if (Math.abs(song.currentTime - SONG_START_TIME) > 1.5 && song.duration > SONG_START_TIME) {
+          song.currentTime = SONG_START_TIME;
+        }
+      }).catch(error => {
         console.log("Audio playback failed:", error);
       });
 
