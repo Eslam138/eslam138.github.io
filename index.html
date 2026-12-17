@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3e6cf">
+  <title>Hisham &amp; Enas | Wedding Invitation</title>
+
+  <style>
+    :root {
+      --gold: #ad843d;
+      --cream: #f5ead7;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: radial-gradient(
+        ellipse at center,
+        #fff9ee 0%,
+        #f5e8d1 72%,
+        #eddbb9 100%
+      );
+      font-family: Georgia, "Times New Roman", serif;
+      color: #6f552d;
+    }
+
+    .stage {
+      position: relative;
+      width: min(100%, 1500px);
+      line-height: 0;
+      filter: drop-shadow(0 12px 24px rgba(112, 83, 39, .10));
+    }
+
+    .stage img {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .stage[hidden] {
+      display: none;
+    }
+
+    .rising-card {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transform: translateY(19%) scale(.985);
+      transform-origin: 50% 58%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .stage.is-opening .rising-card {
+      animation: cardRise 1.65s cubic-bezier(.2,.78,.22,1) forwards;
+    }
+
+    .stage.is-opening > img:first-child {
+      animation: envelopeSoftFade 1.65s ease forwards;
+    }
+
+    @keyframes cardRise {
+      0% {
+        opacity: 0;
+        transform: translateY(19%) scale(.985);
+      }
+      18% { opacity: 1; }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes envelopeSoftFade {
+      0%, 55% { filter: brightness(1); }
+      100% { filter: brightness(1.035); }
+    }
+
+    .whole-stage {
+      position: absolute;
+      inset: 0;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .whole-stage:focus-visible,
+    .hotspot:focus-visible {
+      outline: 3px solid #8c672d;
+      outline-offset: -5px;
+      border-radius: 12px;
+    }
+
+    .hotspot {
+      position: absolute;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      border-radius: 40px;
+    }
+
+    .location {
+      left: 35.8%;
+      top: 86.2%;
+      width: 13.2%;
+      height: 7.6%;
+    }
+
+    .share {
+      left: 49.2%;
+      top: 86.2%;
+      width: 14.2%;
+      height: 7.6%;
+    }
+
+    .hint {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 7px 13px;
+      border-radius: 30px;
+      background: rgba(255, 250, 240, .82);
+      color: #8a6a37;
+      font: 12px/1.4 Arial, sans-serif;
+      letter-spacing: .03em;
+      box-shadow: 0 2px 12px rgba(90, 65, 30, .08);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 8px;
+        align-content: center;
+      }
+
+      .stage { width: 100%; }
+
+      .hint {
+        bottom: 6px;
+        font-size: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Wedding Music -->
+  <audio id="weddingSong" preload="auto">
+    <source src="assets/oudouni.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Stage 1: Closed Envelope -->
+  <main class="stage" id="stage1">
+    <img
+      src="assets/01-envelope-closed.webp"
+      alt="Hisham and Enas wedding invitation in a closed golden envelope"
+    >
+
+    <img
+      class="rising-card"
+      id="risingCard"
+      src="assets/02a-rising-card.png"
+      alt=""
+      aria-hidden="true"
+    >
+
+    <button
+      class="whole-stage"
+      id="openEnvelope"
+      type="button"
+      aria-label="Open the wedding envelope"
+      onclick="beginOpening()"
+    ></button>
+  </main>
+
+  <!-- Stage 2: Open Envelope -->
+  <main class="stage" id="stage2" hidden>
+    <img
+      src="assets/02-envelope-open.png"
+      alt="Hisham and Enas wedding invitation revealed from the envelope"
+    >
+
+    <button
+      class="whole-stage"
+      type="button"
+      aria-label="View the full wedding invitation"
+      onclick="showStage(3)"
+    ></button>
+  </main>
+
+  <!-- Stage 3: Full Invitation -->
+  <main class="stage" id="stage3" hidden>
+    <img
+      src="assets/03-wedding-invitation.png"
+      alt="Wedding invitation for Hisham and Enas, January 3, 2027, 7 PM to 11 PM, Lavenia Palace"
+    >
+
+    <button
+      class="hotspot location"
+      type="button"
+      aria-label="Open wedding location in Google Maps"
+      onclick="openLocation()"
+    ></button>
+
+    <button
+      class="hotspot share"
+      type="button"
+      aria-label="Share invitation on WhatsApp"
+      onclick="shareInvitation()"
+    ></button>
+  </main>
+
+  <div class="hint" id="hint">
+    Tap the invitation to open
+  </div>
+
+  <script>
+
+    // Open envelope and play music
+    function beginOpening() {
+      const stage = document.getElementById("stage1");
+      const button = document.getElementById("openEnvelope");
+      const song = document.getElementById("weddingSong");
+
+      if (stage.classList.contains("is-opening")) return;
+
+      button.disabled = true;
+
+      // Start wedding music
+      song.volume = 0.8;
+
+      song.play().catch(error => {
+        console.log("Audio playback failed:", error);
+      });
+
+      // Start opening animation
+      stage.classList.add("is-opening");
+
+      document.getElementById("hint").textContent =
+        "Opening your invitation...";
+
+      window.clearTimeout(window.invitationAdvanceTimer);
+
+      window.invitationAdvanceTimer = window.setTimeout(
+        () => showStage(2),
+        1650
+      );
+    }
+
+
+    // Switch between invitation stages
+    function showStage(number) {
+
+      [1, 2, 3].forEach(n => {
+        document.getElementById("stage" + n).hidden =
+          n !== number;
+      });
+
+      document.getElementById("hint").textContent =
+        number === 1
+          ? "Tap the invitation to open"
+          : number === 2
+          ? "Your invitation is opening..."
+          : "We can't wait to celebrate with you";
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+      if (number === 2) {
+
+        window.clearTimeout(window.invitationAdvanceTimer);
+
+        window.invitationAdvanceTimer = window.setTimeout(
+          () => showStage(3),
+          1000
+        );
+
+      } else {
+
+        window.clearTimeout(window.invitationAdvanceTimer);
+
+      }
+    }
+
+
+    // Open wedding location in Google Maps
+    function openLocation() {
+
+      const address =
+        "X543+V3M, Al Haram, Giza Governorate 3514022, Egypt";
+
+      const url =
+        "https://www.google.com/maps/place/%D9%84%D8%A7%D9%88%D9%8A%D9%86%D9%8A%D8%A7+%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%E2%80%AD/@29.9572425,31.1526243,17z/data=!3m1!4b1!4m6!3m5!1s0x14584f007de9abbb:0x1141de70049cd0d8!8m2!3d29.9572425!4d31.1526243!16s%2Fg%2F11y4369kx6?hl=ar&entry=ttu&g_ep=EgoyMDI2MTIxNC4wIKXMDSoASAFQAw%3D%3D"
+        + encodeURIComponent(address);
+
+      window.open(url, "_blank", "noopener");
+    }
+
+
+function shareInvitation() {
+  const websiteLink = window.location.href;
+
+  const message =
+        "You're invited to celebrate the wedding of Hisham & Enas!\n" +
+        "January 3, 2027 | 7:00 PM – 11:00 PM\n" +
+        "Lavenia Palace 💍\n\n" +
+        "Open your wedding invitation here:\n" +
+    websiteLink;
+
+  const url =
+    "https://wa.me/?text=" + encodeURIComponent(message);
+
+  window.open(url, "_blank", "noopener");
+}
+  </script>
+
+</body>
+</html>
